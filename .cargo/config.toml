@@ -1,0 +1,10 @@
+[build]
+target = "riscv32ec-unknown-none-elf.json"
+
+[target.riscv32ec-unknown-none-elf]
+runner = "probe-rs run --chip ch32v003 --speed 2000"
+rustflags = ["-C", "link-arg=-Tlink.x", "-C", "link-arg=-Map=output.map"]
+
+[unstable]
+build-std = ["core"]
+json-target-spec = true

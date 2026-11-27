@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo build --release --locked
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo +stable test --locked --manifest-path "$GITHUB_WORKSPACE/Cargo.toml" --lib --target x86_64-unknown-linux-gnu
+        working-directory: ..
