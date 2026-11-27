@@ -7,7 +7,7 @@ edition = "2024"
 sense = { git = "https://github.com/donebell/sense", rev = "e55cf5c11e200577ff095e0fa07c7d9020f5d762" }
 
 [target.'cfg(target_os = "none")'.dependencies]
-ch32-hal = { git = "https://github.com/ch32-rs/ch32-hal", rev = "f8a60d57bfbef5a891ac4b0c14457da40a82f3c9", features = ["ch32v003f4p6"] }
+ch32-hal = { git = "https://github.com/ch32-rs/ch32-hal", rev = "f8a60d57bfbef5a891ac4b0c14457da40a82f3c9", features = ["ch32v003j4m6"] }
 qingke = "0.6.1"
 qingke-rt = "0.6.1"
 critical-section = "1.2"

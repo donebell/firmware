@@ -41,10 +41,13 @@ fn main() -> ! {
         ..Default::default()
     };
     let p = hal::init(config);
-    let mut cooking = Output::new(p.PD2, Level::Low, Default::default());
-    let mut reminder = Output::new(p.PD0, Level::Low, Default::default());
+    let mut cooking = Output::new(p.PC1, Level::Low, Default::default());
+    let mut reminder = Output::new(p.PC2, Level::Low, Default::default());
     // Scope pin: high while Detector::push executes, including preempting ADC IRQs.
-    let mut busy = Output::new(p.PD4, Level::Low, Default::default());
+    let mut busy = Output::new(p.PC4, Level::Low, Default::default());
+
+    // J4M6 bonds PA1/PD6 to pin 1 and PD1/PD4/PD5 to pin 8.
+    // Leave PD6, PD4 and PD5 at reset (floating input); keep PD1 as SWIO.
 
     // This HAL revision does not apply Config::clkdiv on ADC v0.
     pac::RCC
