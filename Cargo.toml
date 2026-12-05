@@ -3,8 +3,14 @@ name = "firmware"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+# Fault injection only: never enable these for normal operation.
+watchdog-test-main-hang = []
+watchdog-test-adc-stop = []
+watchdog-test-alert = []
+
 [dependencies]
-sense = { git = "https://github.com/donebell/sense", rev = "e55cf5c11e200577ff095e0fa07c7d9020f5d762" }
+sense = { path = "../sense" }
 
 [target.'cfg(target_os = "none")'.dependencies]
 ch32-hal = { git = "https://github.com/ch32-rs/ch32-hal", rev = "f8a60d57bfbef5a891ac4b0c14457da40a82f3c9", features = ["ch32v003j4m6"] }

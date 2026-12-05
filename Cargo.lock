@@ -571,7 +571,6 @@ checksum = "f93c025f9cfe4c388c328ece47d11a54a823da3b5ad0370b22d95ad47137f85a"
 [[package]]
 name = "sense"
 version = "0.1.0"
-source = "git+https://github.com/donebell/sense?rev=e55cf5c11e200577ff095e0fa07c7d9020f5d762#e55cf5c11e200577ff095e0fa07c7d9020f5d762"
 
 [[package]]
 name = "stable_deref_trait"

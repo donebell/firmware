@@ -2,7 +2,7 @@
 target = "riscv32ec-unknown-none-elf.json"
 
 [target.riscv32ec-unknown-none-elf]
-runner = "probe-rs run --chip ch32v003 --speed 2000"
+runner = "probe-rs run --chip CH32V003J4M6 --speed 2000 --rtt-channel-mode no-block-skip"
 rustflags = ["-C", "link-arg=-Tlink.x", "-C", "link-arg=-Map=output.map"]
 
 [unstable]
