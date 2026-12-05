@@ -10,7 +10,7 @@ watchdog-test-adc-stop = []
 watchdog-test-alert = []
 
 [dependencies]
-sense = { path = "../sense" }
+sense = { git = "https://github.com/donebell/sense", rev = "3f3f0daa7c3d0389b929ad0b25a78bfa8628e359" }
 
 [target.'cfg(target_os = "none")'.dependencies]
 ch32-hal = { git = "https://github.com/ch32-rs/ch32-hal", rev = "f8a60d57bfbef5a891ac4b0c14457da40a82f3c9", features = ["ch32v003j4m6"] }

@@ -1,6 +1,6 @@
 # CH32V003 検証用firmware
 
-[sense](https://github.com/donebell/sense)の検出器を、CH32V003J4M6のADC入力で動かす。48 MHz、Flash 16 KB、RAM 2 KBはF4P6と同じで、ADC入力・共通ブザー出力・動作切り替えボタン・動作表示LED・処理時間観測・SWIOをSOP8の端子に割り当てる。現在は0点校正の同時開発のため、`sense`を隣接する`../sense`から参照する（公開時は変更を含むGitコミットへ再固定する）。実機で両方の音の検出と従来のLED点灯を確認済み。ブザー接続時と追加したボタン・動作表示LEDの動作は別途確認する。
+[sense](https://github.com/donebell/sense)の検出器を、CH32V003J4M6のADC入力で動かす。48 MHz、Flash 16 KB、RAM 2 KBはF4P6と同じで、ADC入力・共通ブザー出力・動作切り替えボタン・動作表示LED・処理時間観測・SWIOをSOP8の端子に割り当てる。`sense`は0点校正に対応したGitコミットに固定しており、別途クローンする必要はない。実機で両方の音の検出と従来のLED点灯を確認済み。ブザー接続時と追加したボタン・動作表示LEDの動作は別途確認する。
 
 ## 配線
 
@@ -31,7 +31,6 @@
 
 ```sh
 git clone https://github.com/donebell/firmware.git
-git clone https://github.com/donebell/sense.git
 cd firmware
 rustup show
 cargo build --release --locked
